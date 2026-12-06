@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FUKUYA</title>
+<meta name="apple-mobile-web-app-title" content="FUKUYA">
+<meta name="theme-color" content="#f8e5e0">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>
+  var PORTAL = 'https://script.google.com/macros/s/AKfycbwq6Z3eYPgzN0tAYKdb-obx3m_scs6ajByV2WYw79d2zaVuPcjAGwKXnNMZJu-VvZ9n/exec';
+  if (/[?&]go=1/.test(location.search)) location.replace(PORTAL);
+</script>
+<style>
+  body{margin:0;font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;background:#f8e5e0;color:#231815;text-align:center}
+  .w{max-width:420px;margin:0 auto;padding:48px 24px}
+  img{width:96px;height:96px;border-radius:22px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+  h1{font-size:20px;letter-spacing:.2em;margin:18px 0 4px}
+  p.sub{color:#6b6060;font-size:13px;margin:0 0 28px}
+  a.btn{display:block;background:#3f3b3a;color:#fff;text-decoration:none;border-radius:12px;padding:16px;font-size:17px;font-weight:700}
+  .how{background:#fff;border-radius:14px;padding:16px 18px;margin-top:28px;text-align:left;font-size:14px;line-height:1.8}
+  .how b{display:block;margin-bottom:4px}
+  .how ol{margin:0;padding-left:20px}
+  .note{color:#6b6060;font-size:12px;margin-top:18px;line-height:1.7;text-align:left}
+</style>
+</head>
+<body>
+<div class="w">
+  <img src="icon-192.png" alt="FUKUYA">
+  <h1>FUKUYA PORTAL</h1>
+  <p class="sub">ダッシュボード・アプリの入口</p>
+  <a class="btn" id="go" href="#">ポータルを開く</a>
+  <div class="how">
+    <b>スマホのホーム画面に置くには</b>
+    <ol>
+      <li><b style="display:inline">iPhone（Safari）</b>：下の共有ボタン（□に↑）→「ホーム画面に追加」</li>
+      <li><b style="display:inline">Android（Chrome）</b>：右上の︙ →「ホーム画面に追加」</li>
+    </ol>
+    ホーム画面の FUKUYA のアイコンを押すと、そのままポータルが開きます。
+  </div>
+  <p class="note">開くには、会社から共有された Google アカウントでのログインが要ります。ほかの Google アカウントでもログインしていると開けないことがあります（そのときはシークレットウィンドウで）。</p>
+</div>
+<script>
+  document.getElementById('go').href = PORTAL;
+  /* ホーム画面に追加したとき、開いたらすぐポータルへ移るように、この画面の URL に go=1 を付けておく */
+  try { history.replaceState(null, '', location.pathname + '?go=1'); } catch (e) {}
+</script>
+</body>
+</html>
